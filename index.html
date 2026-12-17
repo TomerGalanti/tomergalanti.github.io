@@ -335,57 +335,41 @@
 
         <div class="contributions">
 
-          <div class="contrib-item">
-            <div class="contrib-num">01</div>
-            <div class="contrib-body">
-              <div class="contrib-title">Program Learning · Recovering Executable Rules from Examples</div>
-              <div class="contrib-desc">
-                Can a learning algorithm recover the underlying rule, rather than merely interpolate the training data? We study <a href="http://arxiv.org/abs/2510.14331">program learning</a>, where the learned hypothesis is an executable program. Our propose-and-verify approach uses pretrained language models as structured priors over programs and held-out data to select among candidates, making ERM-style learning over program classes computationally practical without gradient updates or exhaustive enumeration. On algorithmic tasks, the resulting programs can recover exact rules from a few hundred examples and generalize far beyond the training regime, while gradient-trained models can fit vastly more data yet fail to extrapolate.
-              </div>
-              <div class="contrib-meta">
-                <span class="tag tag-venue">ICML 2026</span>
-                <span class="tag">Program Learning</span>
-                <span class="tag">Learning Theory</span>
-                <span class="tag">LLMs</span>
-              </div>
-            </div>
-          </div>
-
         <div class="contrib-item">
-          <div class="contrib-num">02</div>
+          <div class="contrib-num">01</div>
           <div class="contrib-body">
-            <div class="contrib-title">Learning Algorithms from Distributions · Turning Recurring Problems into Specialized Code</div>
+            <div class="contrib-title">LLMs as Learning Algorithms · From Examples to Executable Programs</div>
             <div class="contrib-desc">
-              General-purpose algorithms are designed to solve broad classes of inputs, while real computational workloads often consist of repeated draws from much narrower distributions. We introduced <a href="https://arxiv.org/abs/2605.14141">distribution-aware programming</a>, where examples from a deployment distribution reveal recurring computational structure that can be compiled into specialized solver code. Across structured optimization problems spanning multiple problem classes, the resulting programs preserve near-baseline solution quality while substantially reducing computation. The broader principle is that <strong>algorithms themselves can be learned from the distributions on which they will run.</strong>
+              We use LLMs to search over programs that generalize from examples. In <a href="https://arxiv.org/abs/2510.14331">program learning</a>, an LLM proposes code and we test it on held-out data. This can recover exact rules that work on much longer inputs. In <a href="https://arxiv.org/abs/2605.14141">distribution-aware programming</a>, an LLM studies recurring optimization problems and writes a specialized solver. On new instances, the solver can match general-purpose methods in quality at a fraction of the runtime, without further LLM calls.
             </div>
             <div class="contrib-meta">
-              <span class="tag tag-venue">2026</span>
-              <span class="tag">Program Synthesis</span>
+              <span class="tag tag-venue">ICML 2026</span>
+              <span class="tag tag-venue">arXiv 2026</span>
+              <span class="tag">Program Learning</span>
+              <span class="tag">Learning Theory</span>
               <span class="tag">Algorithm Design</span>
-              <span class="tag">LLM Agents</span>
             </div>
           </div>
         </div>
 
         <div class="contrib-item">
-          <div class="contrib-num">03</div>
+          <div class="contrib-num">02</div>
           <div class="contrib-body">
-            <div class="contrib-title">Verified Reasoning · Turning Weak Models into Stronger Agentic Systems</div>
+            <div class="contrib-title">Verified Reasoning · When Extra Attempts Pay Off</div>
             <div class="contrib-desc">
-              Scaling the underlying model is not the only way to improve reasoning. We study when <a href="https://arxiv.org/abs/2605.14163">generation plus verification</a> can transform weak model calls into substantially stronger systems. Our analysis separates the ability to generate a correct candidate from the ability to identify it, showing that repeated sampling alone is insufficient: reliable amplification requires an independent soundness signal such as execution, tests, proof checking, type checking, or constraint solving. On software-engineering tasks, verifier-backed orchestration substantially improves weak-model performance and approaches the model's best-of-many oracle ceiling. The broader principle is that <strong>verification can convert latent capability into reliable performance.</strong>
+              The gains from <a href="https://arxiv.org/abs/2605.14163">repeated sampling</a> depend on whether a verifier can recognize a correct solution. In <a href="https://arxiv.org/abs/2610.15372">Fewer Bits, More Tries</a>, we used tests to choose among eight parallel attempts by a 7B model. Using about a quarter of the model memory, it outperformed a 32B model given one attempt on three coding benchmarks and nearly tied it on the fourth.
             </div>
             <div class="contrib-meta">
               <span class="tag tag-venue">2026</span>
               <span class="tag">Reasoning</span>
               <span class="tag">Verification</span>
               <span class="tag">Agents</span>
-              <span class="tag"><a href="https://arxiv.org/abs/2505.12366">DisCO</a></span>
             </div>
           </div>
         </div>
 
         <div class="contrib-item">
-          <div class="contrib-num">04</div>
+          <div class="contrib-num">03</div>
           <div class="contrib-body">
             <div class="contrib-title">Geometry of Transfer · What Makes Representations Reusable</div>
             <div class="contrib-desc">
@@ -407,11 +391,11 @@
         </div>
 
         <div class="contrib-item">
-          <div class="contrib-num">05</div>
+          <div class="contrib-num">04</div>
           <div class="contrib-body">
-            <div class="contrib-title">Representation Formation · Why Deep Networks Organize Themselves</div>
+            <div class="contrib-title">Representation Formation · Why Low Rank and Alignment Emerge</div>
             <div class="contrib-desc">
-              Why do deep networks spontaneously develop low-dimensional and highly structured internal representations? Our work studies the optimization mechanisms responsible for this organization. We showed that stochastic gradient descent with weight decay has an intrinsic bias toward <a href="https://openreview.net/forum?id=0LzE9AROwD#discussion">low-rank solutions</a>, with the effect strengthening under smaller batches, larger learning rates, and stronger regularization. In complementary work, we introduced the <a href="https://openreview.net/forum?id=Njx1NjHIx4&amp;noteId=MYV5SMYpzo">Canonical Representation Hypothesis</a>, which identifies systematic alignment among representations, weights, and gradients and connects phenomena including neural collapse and the neural feature ansatz. The goal is a predictive theory of how optimization produces the structured representations on which generalization and transfer depend.
+              We showed that stochastic gradient descent with weight decay favors <a href="https://openreview.net/forum?id=0LzE9AROwD#discussion">low-rank weight matrices</a>. Smaller batches, higher learning rates, and stronger weight decay amplify this bias. Our <a href="https://openreview.net/forum?id=Njx1NjHIx4&amp;noteId=MYV5SMYpzo">Canonical Representation Hypothesis</a> predicts that representations, weights, and gradients align during training, linking neural collapse to the neural feature ansatz.
             </div>
             <div class="contrib-meta">
               <span class="tag tag-venue">ICLR 2025 Spotlight</span>
